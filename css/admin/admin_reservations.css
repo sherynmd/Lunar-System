@@ -1,0 +1,947 @@
+
+/* ================================
+   LUNAR ADMIN RESERVATIONS
+================================ */
+
+:root {
+    --bg: #1E0427;
+    --sidebar: #17031f;
+    --card: #290d32;
+    --card-light: #32123d;
+    --cyan: #16e6ff;
+    --purple: #a77bff;
+    --pink: #ff91a4;
+    --orange: #ffb36b;
+    --green: #62dba5;
+    --text: #eaf2ff;
+    --muted: #a99bb3;
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+/* ================================
+   MAIN LAYOUT
+================================ */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ================================
+   SIDEBAR
+================================ */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 30px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 8px 0 24px;
+}
+
+.sidebar-brand h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+    color: var(--cyan);
+    text-shadow: 0 0 15px rgba(22, 230, 255, 0.35);
+}
+
+.sidebar-brand span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0 25px;
+}
+
+.sidebar-label {
+    color: #85748f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 0 13px;
+    margin-bottom: 13px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.nav-link i {
+    width: 18px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.nav-link:hover {
+    background: rgba(22, 230, 255, 0.08);
+    color: var(--cyan);
+    transform: translateX(3px);
+}
+
+.nav-link.active {
+    background: rgba(22, 230, 255, 0.12);
+    color: var(--cyan);
+    border-left: 3px solid var(--cyan);
+    box-shadow: 0 0 15px rgba(22, 230, 255, 0.05);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.logout-link:hover {
+    background: rgba(255, 91, 120, 0.1);
+    color: var(--pink);
+}
+
+
+/* ================================
+   TOPBAR
+================================ */
+
+.main-content {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 90px;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(23, 3, 31, 0.7);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.topbar-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 5px;
+}
+
+.topbar h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--cyan);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(22, 230, 255, 0.12);
+    border: 1px solid rgba(22, 230, 255, 0.4);
+    color: var(--cyan);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+.admin-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-info strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-info span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* ================================
+   PAGE INTRO
+================================ */
+
+.page-content {
+    padding: 35px 40px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.page-intro {
+    margin-bottom: 27px;
+}
+
+.welcome-label {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 9px;
+}
+
+.page-intro h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.page-intro > div > p:last-child {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+
+/* ================================
+   ALERT MESSAGE
+================================ */
+
+.alert-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    background: rgba(98, 219, 165, 0.1);
+    border: 1px solid rgba(98, 219, 165, 0.25);
+    color: var(--green);
+    font-size: 11px;
+}
+
+
+/* ================================
+   SUMMARY CARDS
+================================ */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    min-height: 105px;
+    padding: 20px;
+    border-radius: 11px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.25s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(22, 230, 255, 0.25);
+}
+
+.summary-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.summary-icon.cyan {
+    background: rgba(22, 230, 255, 0.12);
+    color: var(--cyan);
+}
+
+.summary-icon.orange {
+    background: rgba(255, 179, 107, 0.13);
+    color: var(--orange);
+}
+
+.summary-icon.green {
+    background: rgba(98, 219, 165, 0.12);
+    color: var(--green);
+}
+
+.summary-icon.pink {
+    background: rgba(255, 145, 164, 0.13);
+    color: var(--pink);
+}
+
+.summary-card span {
+    color: var(--muted);
+    font-size: 10px;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.summary-card h3 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* ================================
+   RESERVATION PANEL
+================================ */
+
+.reservation-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.record-count {
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: rgba(22, 230, 255, 0.1);
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ================================
+   SEARCH AND FILTER
+================================ */
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 200px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border-radius: 7px;
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.search-box:focus-within {
+    border-color: rgba(22, 230, 255, 0.5);
+}
+
+.search-box i {
+    font-size: 12px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 10px;
+}
+
+.search-box input::placeholder {
+    color: #85748f;
+}
+
+.filter-form select {
+    height: 42px;
+    min-width: 135px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--card-light);
+    color: var(--text);
+    outline: none;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.filter-form select option {
+    background: var(--card);
+    color: var(--text);
+}
+
+.filter-button,
+.reset-button {
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.filter-button {
+    border: none;
+    background: var(--cyan);
+    color: #17031f;
+}
+
+.filter-button:hover {
+    background: #8af4ff;
+}
+
+.reset-button {
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.reset-button:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+
+/* ================================
+   RESERVATION TABLE
+================================ */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.reservation-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.reservation-table th {
+    padding: 14px 12px;
+    background: var(--card-light);
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.reservation-table th:first-child {
+    border-radius: 7px 0 0 7px;
+}
+
+.reservation-table th:last-child {
+    border-radius: 0 7px 7px 0;
+}
+
+.reservation-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 10px;
+    vertical-align: middle;
+}
+
+.reservation-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.customer-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 135px;
+}
+
+.customer-cell strong {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.customer-cell span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.guest-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+}
+
+.guest-count i {
+    color: var(--cyan);
+}
+
+
+/* ================================
+   STATUS BADGES
+================================ */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.pending {
+    background: rgba(255, 179, 107, 0.12);
+    color: var(--orange);
+}
+
+.status-badge.confirmed {
+    background: rgba(98, 219, 165, 0.12);
+    color: var(--green);
+}
+
+.status-badge.cancelled {
+    background: rgba(255, 145, 164, 0.12);
+    color: var(--pink);
+}
+
+
+/* ================================
+   ACTION BUTTONS
+================================ */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-buttons form {
+    display: inline-flex;
+}
+
+.action-button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-size: 11px;
+}
+
+.view-button {
+    background: rgba(22, 230, 255, 0.1);
+    color: var(--cyan);
+}
+
+.view-button:hover {
+    background: var(--cyan);
+    color: var(--sidebar);
+}
+
+.confirm-button {
+    background: rgba(98, 219, 165, 0.1);
+    color: var(--green);
+}
+
+.confirm-button:hover {
+    background: var(--green);
+    color: var(--sidebar);
+}
+
+.cancel-button {
+    background: rgba(255, 145, 164, 0.1);
+    color: var(--pink);
+}
+
+.cancel-button:hover {
+    background: var(--pink);
+    color: var(--sidebar);
+}
+
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.empty-state {
+    text-align: center;
+    padding: 55px 20px !important;
+}
+
+.empty-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(22, 230, 255, 0.08);
+    color: var(--cyan);
+    font-size: 23px;
+}
+
+.empty-state h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    max-width: 350px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+
+/* ================================
+   DETAILS MODAL
+================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    padding: 20px;
+    background: rgba(8, 1, 12, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.details-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 13px;
+    background: var(--card);
+    border: 1px solid rgba(22, 230, 255, 0.2);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.modal-header {
+    padding: 22px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header p {
+    color: var(--cyan);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.modal-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 7px;
+    background: var(--card-light);
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: var(--pink);
+}
+
+.modal-body {
+    padding: 20px 25px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-row span,
+.request-section span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.detail-row strong {
+    max-width: 60%;
+    text-align: right;
+    font-size: 10px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.request-section {
+    padding-top: 17px;
+}
+
+.request-section p {
+    margin-top: 9px;
+    padding: 12px;
+    border-radius: 7px;
+    background: var(--card-light);
+    color: var(--text);
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.modal-footer {
+    padding: 0 25px 22px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.modal-footer button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--cyan);
+    color: var(--sidebar);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    margin-top: 35px;
+    padding-top: 20px;
+    color: #85748f;
+    font-size: 9px;
+}
+
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1150px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar {
+        padding: 16px 20px;
+    }
+
+    .page-content {
+        padding: 25px 20px;
+    }
+
+    .reservation-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 500px) {
+    .admin-info {
+        display: none;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .page-intro h2 {
+        font-size: 21px;
+    }
+
+    .summary-grid {
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 13px;
+        gap: 10px;
+        min-height: 90px;
+    }
+
+    .summary-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    .summary-card span {
+        font-size: 9px;
+    }
+
+    .summary-card h3 {
+        font-size: 20px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+    }
+
+    .filter-form {
+        align-items: stretch;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+
+    .filter-form select {
+        flex: 1;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,74 @@
+/* Phone and tablet fixes, loaded after each page's own stylesheet */
+
+img, video { max-width: 100%; }
+.nav-toggle { display: none; }
+.menu-toggle { min-width: 44px; min-height: 44px; }
+
+/* Let floor plan columns shrink */
+.map-section, .booking-panel, .canvas-section, .floorplan-wrapper, .canvas-wrapper { min-width: 0; }
+
+@media (max-width: 1000px) {
+    .reservation-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 800px) {
+    .navbar.has-toggle { flex-direction: row; flex-wrap: wrap; justify-content: space-between;
+        align-items: center; gap: 0; }
+    .navbar.has-toggle .nav-toggle { display: block; background: none; border: 0; color: #16e6ff;
+        font-size: 26px; width: 44px; height: 44px; padding: 0; margin: 0; cursor: pointer; }
+    .navbar.has-toggle nav { display: none; width: 100%; flex-direction: column; align-items: stretch;
+        gap: 0; padding-top: 10px; }
+    .navbar.has-toggle nav.open { display: flex; }
+    .navbar.has-toggle nav a { padding: 13px 0; text-align: center; font-size: 13px; }
+
+    .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+@media (max-width: 650px) {
+    /* 16px stops iPhones from zooming in when a field is tapped */
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+
+    h1, h2, h3, p, strong, td, small { overflow-wrap: break-word; }
+    .summary-item strong, .detail-row strong, .info-item strong { min-width: 0; overflow-wrap: anywhere; }
+
+    .home-hero .hero-content { min-width: 0; max-width: 100%; }
+    .home-hero .hero-content h1 { font-size: clamp(30px, 10vw, 55px); letter-spacing: 1px; }
+}
+
+@media (max-width: 500px) {
+    .hero h1, .hero-content:not(.home-hero .hero-content) h1 { font-size: 7.2vw; letter-spacing: 1px; }
+}
+
+@media (max-width: 400px) {
+    .navbar .nav-buttons { gap: 6px; }
+    .navbar .nav-buttons a { padding-left: 10px; padding-right: 10px; }
+}
+
+/* Profile icon at the right end of the top bar */
+.navbar, .site-header { column-gap: 22px; }
+.navbar { flex-direction: row; flex-wrap: wrap; }
+.navbar > .logo, .site-header > .brand { margin-right: auto; }
+.profile-icon { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px;
+    border: 1px solid #16e6ff; border-radius: 50%; color: #16e6ff; transition: 0.2s; }
+.profile-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; }
+.profile-icon:hover, .profile-icon:focus-visible, .profile-icon.active { background: #16e6ff; color: #1E0427; }
+
+@media (max-width: 800px) {
+    .navbar.has-toggle { column-gap: 8px; }
+    .navbar.has-toggle nav { order: 1; }
+}
+
+@media (max-width: 650px) {
+    .site-header { column-gap: 8px; }
+}
+
+/* Admin sidebar scrolls when the screen is short */
+.sidebar { overflow-y: auto; }
+.sidebar-nav { flex-shrink: 0; }
+.sidebar-bottom { margin-top: auto; flex-shrink: 0; }
+
+/* Small payment notes and buttons in admin tables */
+.payment-label { display: block; margin-top: 6px; font-size: 10px; }
+.mini-form button { margin-top: 6px; padding: 6px 9px; border: 1px solid #1E0427; border-radius: 5px;
+    background: #fff; color: #1E0427; font: inherit; font-size: 10px; cursor: pointer; }

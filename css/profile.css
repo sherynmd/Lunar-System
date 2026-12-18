@@ -1,0 +1,62 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1E0427; color: #eaf2ff; font-family: 'Montserrat', sans-serif; }
+a { text-decoration: none; color: inherit; }
+
+.site-header{position:sticky;top:0;z-index:1000;width:100%;padding:15px 7%;display:flex;justify-content:space-between;align-items:center;background:rgba(30,4,39,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,230,255,.18)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-size:23px;font-weight:700;letter-spacing:4px}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links>a{font-size:11px;font-weight:700;letter-spacing:1px;transition:.25s}
+.nav-links>a:hover{color:#16e6ff}
+.menu-toggle{display:none;background:none;border:0;color:#16e6ff;font-size:23px}
+@media(max-width:850px){.nav-links{gap:15px}.nav-links>a{font-size:9px}}
+@media(max-width:650px){.site-header{padding:12px 6%}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:69px;left:0;width:100%;padding:23px;background:#1E0427;border-bottom:1px solid rgba(22,230,255,.18);flex-direction:column;align-items:stretch}.nav-links.active{display:flex}.nav-links>a{text-align:center;font-size:11px}}
+
+.profile-page { width: min(1000px, 100% - 32px); margin: 0 auto; padding: 45px 0 70px; }
+h1 { font-family: 'Cinzel', serif; font-size: 36px; margin-bottom: 28px; }
+h1 span { color: #16e6ff; }
+h2 { font-family: 'Cinzel', serif; font-size: 20px; margin-bottom: 20px; }
+
+.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.card { background: #290d32; border: 1px solid rgba(22,230,255,.18); border-radius: 12px; padding: 26px; margin-bottom: 24px; }
+
+label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+input { width: 100%; padding: 13px 14px; margin-bottom: 18px; border-radius: 6px; font: inherit; font-size: 14px;
+    border: 1px solid rgba(22,230,255,.25); background: #1E0427; color: #eaf2ff; }
+input:focus { outline: 2px solid #16e6ff; }
+button { width: 100%; padding: 14px; border: 0; border-radius: 6px; cursor: pointer;
+    background: #16e6ff; color: #1E0427; font: inherit; font-size: 12px; font-weight: 800; }
+
+.notice { padding: 14px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
+.notice.success { background: rgba(98,219,165,.15); color: #8df0c4; }
+.notice.error { background: rgba(255,145,164,.15); color: #ffb3c0; }
+
+.record { display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    padding: 15px 0; border-top: 1px solid rgba(255,255,255,.08); }
+.record > div { min-width: 0; overflow-wrap: anywhere; }
+.record strong { color: #16e6ff; font-size: 13px; }
+.record p, .empty { color: #bdb2c5; font-size: 12px; margin-top: 5px; }
+.badge { flex-shrink: 0; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    background: rgba(255,179,107,.15); color: #ffc48a; }
+.badge.confirmed, .badge.paid, .badge.ready, .badge.completed, .badge.fulfilled { background: rgba(98,219,165,.15); color: #8df0c4; }
+.badge.cancelled { background: rgba(255,145,164,.15); color: #ffb3c0; }
+
+.inline-form { display: inline-block; margin: 10px 8px 0 0; }
+.inline-form button { width: auto; padding: 10px 14px; }
+.check-link { display: inline-block; margin-top: 10px; font-size: 12px; color: #16e6ff; text-decoration: underline; }
+.qr-details { margin-top: 10px; font-size: 12px; }
+.qr-details summary { cursor: pointer; color: #16e6ff; padding: 6px 0; }
+.qr-details img { display: block; max-width: 100%; height: auto; margin-top: 8px; background: #fff; }
+
+@media (max-width: 700px) {
+    .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 28px; }
+}
+
+.result { text-align: center; }
+.result p { color: #bdb2c5; font-size: 14px; line-height: 1.8; margin-bottom: 14px; }
+
+.logout-row { text-align: center; margin: 8px 0 40px; }
+.logout-btn { display: inline-block; padding: 13px 38px; border: 1px solid #16e6ff; border-radius: 8px; color: #16e6ff; font-weight: 700; text-decoration: none; letter-spacing: 1px; }
+.logout-btn:hover { background: #16e6ff; color: #1E0427; }
+h2[id]{scroll-margin-top:90px}

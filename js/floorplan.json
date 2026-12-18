@@ -1,0 +1,97 @@
+
+[
+    {
+        "id": "element-1",
+        "type": "table",
+        "name": "T01",
+        "capacity": 4,
+        "shape": "rectangle",
+        "x": 150,
+        "y": 130,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+    },
+    {
+        "id": "element-2",
+        "type": "table",
+        "name": "T02",
+        "capacity": 4,
+        "shape": "square",
+        "x": 350,
+        "y": 130,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+    },
+    {
+        "id": "element-3",
+        "type": "table",
+        "name": "T03",
+        "capacity": 2,
+        "shape": "round",
+        "x": 550,
+        "y": 130,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+    },
+    {
+        "id": "element-4",
+        "type": "table",
+        "name": "T04",
+        "capacity": 6,
+        "shape": "rectangle",
+        "x": 150,
+        "y": 350,
+        "scaleX": 1.2,
+        "scaleY": 1,
+        "rotation": 0
+    },
+    {
+        "id": "element-5",
+        "type": "table",
+        "name": "T05",
+        "capacity": 4,
+        "shape": "round",
+        "x": 400,
+        "y": 350,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+    },
+    {
+        "id": "element-6",
+        "type": "table",
+        "name": "T06",
+        "capacity": 8,
+        "shape": "rectangle",
+        "x": 650,
+        "y": 350,
+        "scaleX": 1.3,
+        "scaleY": 1,
+        "rotation": 0
+    },
+    {
+        "id": "element-7",
+        "type": "stage",
+        "name": "Stage",
+        "capacity": 0,
+        "x": 450,
+        "y": 520,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+    },
+    {
+        "id": "element-8",
+        "type": "entrance",
+        "name": "Entrance",
+        "capacity": 0,
+        "x": 780,
+        "y": 520,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+    }
+]

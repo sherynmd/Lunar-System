@@ -1,0 +1,11 @@
+[
+    {
+        "id": "admin_001",
+        "fullname": "Lunar Administrator",
+        "email": "admin@lunar.com",
+        "phone": "",
+        "password": "$2y$10$e.T8aA23TynkdSPh64eHWuuTH0a4V9r6sdyrRp9AOaqeqLu.k23Ii",
+        "role": "admin",
+        "created_at": "2026-11-24 20:42:57"
+    }
+]

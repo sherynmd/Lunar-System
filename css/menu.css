@@ -1,0 +1,32 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1E0427; color: #eaf2ff; font-family: 'Montserrat', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { text-decoration: none; color: inherit; }
+
+.navbar { min-height: 75px; padding: 15px 7%; display: flex; justify-content: space-between; align-items: center;
+    background: #190220; border-bottom: 1px solid rgba(255,255,255,.12); }
+.logo { font-family: 'Cinzel', serif; font-size: 27px; font-weight: 700; letter-spacing: 4px; color: #16e6ff; }
+.navbar nav { display: flex; flex-wrap: wrap; gap: 28px; font-size: 12px; font-weight: 600; }
+.navbar nav a:hover, .navbar nav a.active { color: #16e6ff; }
+
+.menu-banner { text-align: center; padding: 70px 20px 45px;
+    background: radial-gradient(ellipse at center, rgba(95,28,113,.45), transparent 70%); }
+.eyebrow { color: #16e6ff; font-size: 11px; font-weight: 700; letter-spacing: 3px; margin-bottom: 12px; }
+h1 { font-family: 'Cinzel', serif; font-size: clamp(30px, 5vw, 48px); margin-bottom: 15px; }
+h1 span { color: #16e6ff; }
+.menu-banner > p:not(.eyebrow), .menu-card p, .menu-empty { color: #a9a1b3; font-size: 13px; line-height: 1.8; }
+.order-button { display: inline-block; margin-top: 22px; padding: 14px 24px; border-radius: 6px;
+    background: #16e6ff; color: #1E0427; font-size: 12px; font-weight: 700; }
+.menu-empty { text-align: center; padding: 30px 20px; }
+
+.menu-section { width: min(1000px, 100% - 32px); margin: 0 auto 45px; }
+.menu-section h2 { font-family: 'Cinzel', serif; font-size: 24px; margin-bottom: 18px; color: #16e6ff; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.menu-card { background: #2b1235; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 20px; min-width: 0; overflow-wrap: anywhere; }
+.menu-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.menu-line h3 { font-size: 15px; }
+.menu-line strong { color: #16e6ff; white-space: nowrap; }
+
+footer { text-align: center; padding: 25px 20px; border-top: 1px solid rgba(255,255,255,.12); color: #a9a1b3; font-size: 11px; }
+
+@media (max-width: 400px) { .menu-grid { grid-template-columns: minmax(0, 1fr); } }

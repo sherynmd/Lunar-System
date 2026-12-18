@@ -1,0 +1,11 @@
+/* Shared photo background for the customer-facing pages (load this LAST) */
+body {
+    background:
+        linear-gradient(rgba(30, 4, 39, .55), rgba(30, 4, 39, .80)),
+        url('../assets/img/bg5.jpg') center / cover fixed no-repeat !important;
+    background-color: #1E0427 !important;
+}
+
+@media (max-width: 768px) {
+    body { background-attachment: scroll !important; }
+}

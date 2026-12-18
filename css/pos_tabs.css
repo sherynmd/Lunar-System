@@ -1,0 +1,26 @@
+body { margin:0; font-family:Montserrat,sans-serif; background:linear-gradient(rgba(30,4,39,.88),rgba(30,4,39,.95)),url('../assets/img/bg5.jpg') center/cover fixed; color:#eaf2ff; min-height:100vh; }
+.wrap { max-width:900px; margin:0 auto; padding:16px; }
+h1 { font-family:Cinzel,serif; color:#16e6ff; letter-spacing:3px; font-size:1.3rem; margin:0; }
+.top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
+.sp { flex:1; }
+a.btn, button, input, select { color:#eaf2ff; text-decoration:none; border:1px solid rgba(22,230,255,.18); background:rgba(42,16,52,.9); border-radius:8px; padding:8px 12px; font:inherit; font-size:.85rem; }
+button { cursor:pointer; }
+button.go { background:#16e6ff; color:#1E0427; border-color:#16e6ff; font-weight:700; }
+.search { display:flex; gap:6px; margin-bottom:14px; }
+.search input { flex:1; padding:10px 12px; }
+.total { background:rgba(42,16,52,.9); border:1px solid rgba(22,230,255,.18); border-radius:12px; padding:12px 14px; margin-bottom:14px; display:flex; justify-content:space-between; }
+.total b { color:#ff8a8d; font-size:1.2rem; }
+.cust { background:rgba(42,16,52,.9); border:1px solid rgba(22,230,255,.18); border-radius:12px; margin-bottom:12px; overflow:hidden; }
+.cust > header { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; gap:10px; flex-wrap:wrap; }
+.cust h2 { margin:0; font-size:1rem; }
+.owe { color:#ff8a8d; font-weight:700; font-size:1.15rem; }
+.sale { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; border-top:1px solid rgba(22,230,255,.18); font-size:.85rem; }
+.sale .grow { flex:1; min-width:160px; }
+.sale small { color:#aaa3b5; }
+form.pay { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+form.pay input[type=number] { width:110px; }
+.all { padding:10px 14px; border-top:1px solid rgba(22,230,255,.18); background:transparent; }
+.msg { padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:.9rem; }
+.msg.ok { background:rgba(47,191,113,.15); border:1px solid #16e6ff; }
+.msg.bad { background:rgba(229,72,77,.15); border:1px solid #e5484d; }
+.empty { text-align:center; color:#aaa3b5; padding:40px 0; }

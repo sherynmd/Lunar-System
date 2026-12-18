@@ -1,0 +1,16 @@
+body { margin:0; font-family:Montserrat,sans-serif; background:linear-gradient(rgba(30,4,39,.88),rgba(30,4,39,.95)),url('../assets/img/bg5.jpg') center/cover fixed; color:#eaf2ff; min-height:100vh; }
+.wrap { max-width:960px; margin:0 auto; padding:16px; }
+h1 { font-family:Cinzel,serif; color:#16e6ff; letter-spacing:3px; font-size:1.3rem; margin:0; }
+.top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
+.top .sp { flex:1; }
+a.btn, button { color:#eaf2ff; text-decoration:none; border:1px solid rgba(22,230,255,.18); background:rgba(42,16,52,.9); border-radius:8px; padding:8px 12px; font:inherit; font-size:.85rem; cursor:pointer; }
+input[type=date] { padding:7px; border-radius:8px; border:1px solid rgba(22,230,255,.18); background:rgba(42,16,52,.9); color:#eaf2ff; font:inherit; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.card { background:rgba(42,16,52,.9); border:1px solid rgba(22,230,255,.18); border-radius:12px; padding:12px; }
+.card small { color:#aaa3b5; display:block; text-transform:uppercase; letter-spacing:1px; font-size:.68rem; }
+.card b { font-size:1.2rem; color:#16e6ff; }
+.scroll { overflow:auto; background:rgba(42,16,52,.9); border:1px solid rgba(22,230,255,.18); border-radius:12px; }
+table { width:100%; border-collapse:collapse; font-size:.85rem; min-width:640px; }
+th, td { padding:10px 12px; text-align:left; border-bottom:1px solid rgba(22,230,255,.18); }
+th { color:#aaa3b5; font-size:.7rem; text-transform:uppercase; letter-spacing:1px; }
+.bad { color:#ff8a8d; }
